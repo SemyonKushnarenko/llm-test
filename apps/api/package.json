@@ -2,7 +2,7 @@
   "name": "@todo/api",
   "version": "1.0.0",
   "scripts": {
-    "dev": "wrangler dev",
+    "dev": "node init && wrangler dev",
     "deploy": "wrangler deploy",
     "db:migrate": "wrangler d1 migrations apply todo-db",
     "db:migrate:local": "wrangler d1 migrations apply todo-db --local",
@@ -20,7 +20,6 @@
     "@types/node": "^20.10.0",
     "typescript": "^5.3.3",
     "vitest": "^1.0.4",
-    "wrangler": "^3.19.0"
+    "wrangler": "^4.51.0"
   }
 }
-
