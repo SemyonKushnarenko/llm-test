@@ -3,13 +3,9 @@
   "version": "1.0.0",
   "private": true,
   "description": "Full-Stack LLM To-Do App - Cloudflare Monorepo",
-  "workspaces": [
-    "apps/*",
-    "packages/*"
-  ],
   "scripts": {
-    "dev": "pnpm --parallel --filter './apps/*' dev",
-    "build": "pnpm --recursive build",
+    "dev": "node init && pnpm -r --parallel --filter ./apps/* dev",
+    "build": "node init && pnpm --recursive build",
     "test": "pnpm --recursive test",
     "db:migrate": "cd apps/api && wrangler d1 migrations apply todo-db --remote",
     "db:migrate:local": "cd apps/api && wrangler d1 migrations apply todo-db --local",
@@ -18,6 +14,8 @@
   },
   "devDependencies": {
     "@types/node": "^20.10.0",
+    "dotenv": "^8.2.0",
+    "node-fetch": "^3.3.2",
     "typescript": "^5.3.3"
   },
   "packageManager": "pnpm@8.12.0",
@@ -26,4 +24,3 @@
     "pnpm": ">=8.0.0"
   }
 }
-
